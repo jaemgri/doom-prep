@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doom Prep</title>
+<title>Avengers: Doomsday Prep for Maria and Alex</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Archivo:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: opening-night hype, cinematic and moody
    IDEA: a premiere-night cinema lobby: lit poster wall, marquee countdown, ticket at the end
@@ -129,18 +129,33 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer p{margin:6px 0}footer a{color:var(--ink)!important}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,10px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:300}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+/* most wanted */
+.wanted{background:radial-gradient(50% 60% at 90% 10%,rgba(240,195,90,.08),transparent 70%),var(--bg);padding-bottom:clamp(40px,5vw,72px)}
+.reel{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 8px 34px;margin:6px -8px 0;scrollbar-width:thin;scrollbar-color:#2a3a33 transparent}
+.pol{flex:0 0 clamp(220px,24vw,270px);scroll-snap-align:start;background:#121c17;border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:12px 12px 14px;box-shadow:0 18px 40px rgba(0,0,0,.6);transform:rotate(var(--r,-2deg));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;cursor:zoom-in;position:relative}
+.pol:nth-child(even){--r:2.2deg}.pol:nth-child(3n){--r:-1deg}
+.pol:hover,.pol:focus-visible{transform:rotate(0) translateY(-8px) scale(1.03);box-shadow:0 28px 60px rgba(0,0,0,.7),0 0 30px -8px var(--gold);outline:none}
+.pol::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(240,195,90,.55);border-radius:2px;mix-blend-mode:screen;z-index:2}
+.pol .ph2{aspect-ratio:4/5;border-radius:3px;overflow:hidden;background:#0a120e;position:relative}
+.pol img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) contrast(1.05)}
+.pol .ph2::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(6,11,9,.5));pointer-events:none}
+.pol .tag{position:absolute;left:8px;bottom:8px;z-index:1;font-size:12px;font-weight:700;color:#1b1404;background:var(--gold);padding:2px 8px;border-radius:99px}
+.pol .stamp{position:absolute;right:8px;top:8px;z-index:1;font-family:"Big Shoulders Display";font-weight:800;font-size:15px;color:#ff5a4e;border:2px solid #ff5a4e;padding:0 6px;border-radius:4px;transform:rotate(8deg);background:rgba(0,0,0,.35)}
+.pol p{font-family:Caveat,cursive;font-size:23px;line-height:1.1;color:#e9efe9;margin:12px 4px 0}
+.lb{max-width:min(720px,94vw)}.lb img{display:block;width:100%;max-height:78vh;object-fit:contain;background:#000}
+.lb p{font-family:Caveat,cursive;font-size:28px;margin:0;padding:14px 22px 20px;line-height:1.1}
 @media(max-width:600px){.day{grid-template-columns:62px minmax(0,1fr);padding:14px}.day .d{font-size:30px}.plate small{font-size:11px}.hero{min-height:auto}.card{min-height:420px;padding:20px}nav.top .links{gap:4px 14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<nav class="top"><b>DOOM PREP</b><div class="links"><a href="#order">Watch order</a><a href="#story">Story so far</a><a href="#plan">Watch plan</a></div></nav>
+<nav class="top"><b>DOOM PREP</b><div class="links"><a href="#wanted">Most wanted</a><a href="#order">Watch order</a><a href="#story">Story so far</a><a href="#plan">Watch plan</a></div></nav>
 
 <header class="hero band">
  <div class="wrap">
   <div>
    <p class="kick">Avengers: Doomsday · in cinemas 18 December</p>
-   <h1>Get caught up before Doomsday</h1>
+   <h1>Avengers: Doomsday prep for Maria and Alex</h1>
    <p class="lede">Every MCU movie and show that matters for <strong>Avengers: Doomsday</strong>, in order, plus a plan that fits the days you have left. Japan and the US open the same day.</p>
   </div>
   <div class="plates" role="timer" aria-live="off">
@@ -155,6 +170,14 @@ footer p{margin:6px 0}footer a{color:var(--ink)!important}
   </div>
  </div>
 </header>
+
+<section class="band wanted" id="wanted">
+ <div class="wrap">
+  <div class="rowtools"><h2>TVA most wanted</h2><div class="arrows"><button id="wprev" aria-label="Previous photo">←</button><button id="wnext" aria-label="Next photo">→</button></div></div>
+  <p class="mute">Known variants who must be fully doom-ready by 18 December. If seen skipping Loki, report to the TVA immediately.</p>
+  <div class="reel" id="reel"></div>
+ </div>
+</section>
 
 <section class="band" id="order">
  <div class="wrap">
@@ -274,6 +297,15 @@ const STORY=[
 ["Home front","No Avengers, just misfits","Sam is Captain America with no team behind him, and he's been warned other worlds are coming. Yelena, Bucky and a crew of misfits get branded the 'New Avengers'. Then a ship marked with a 4 appears over Earth.","Brave New World · Thunderbolts*","Thunderbolts*"],
 ["Enter Doom","The Fantastic Four","That ship is from a retro-future Earth where the Fantastic Four fought off Galactus to protect Reed and Sue's son Franklin. In the final scene, years later, a hooded figure holding a metal mask is alone with the boy. Victor von Doom has arrived.","First Steps","The Fantastic Four: First Steps"]
 ];
+const WANTED=[
+["img/v1.jpg","Variant 001","Hair already reacting to the incursion.","Wanted"],
+["img/v2.jpg","Variants 002 + 003","Last known photo before the snap.","Dusted?"],
+["img/v3.jpg","TVA field office","The izakaya where this watch plan was born.","HQ"],
+["img/v4.jpg","Variant 004","Red eyes confirmed. Possibly working for Doom. Last seen outside a FamilyMart.","Danger"],
+["img/v5.jpg","Variant 005","Has secured one (1) Infinity Stone, card edition.","Armed"],
+["img/v6.jpg","Variant 006","Archival footage from a pruned timeline.","Pruned"],
+["img/v7.jpg","Variant 007","Reviewing the watch plan. Has notes. Will not be taking questions.","Wanted"]
+];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=m=>{const h=Math.floor(m/60),r=Math.round(m%60);return h?`${h}h${r?" "+r+"m":""}`:`${r}m`};
@@ -306,7 +338,7 @@ $('roll').addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remo
 function hero(){const u=backUrl('Avengers: Doomsday')||backUrl('The Fantastic Four: First Steps');if(u)document.querySelector('.hero').style.setProperty('--hero',`url("${u}")`)}
 const dlg=$('dlg');let dlgI=-1;
 function modal(i){
- dlgI=i;const t=T[i],b=backUrl(t[0]),d=seen.has(t[0]);
+ dlgI=i;dlg.classList.remove('lb');const t=T[i],b=backUrl(t[0]),d=seen.has(t[0]);
  dlg.innerHTML=`<button class="x" id="dx" aria-label="Close">×</button>
  <div class="mhead"${b?` style="background-image:url('${esc(b)}')"`:''}><h3>${esc(t[0])}</h3></div>
  <div class="mbody"><span class="pill p-${t[4]==='O'?'R':t[4]}"${t[4]==='O'?' style="background:var(--opt)"':''}>${tierName[t[4]]}</span>
@@ -355,6 +387,15 @@ const daysLeft=Math.max(1,Math.ceil((RELEASE-Date.now())/864e5)-1);
 $('days').value=daysLeft;
 
 // story
+function wanted(){
+ $('reel').innerHTML=WANTED.map((w,i)=>`<figure class="pol" tabindex="0" role="button" data-w="${i}" aria-label="${esc(w[1])}: ${esc(w[2])}" style="margin:0"><div class="ph2"><img src="${esc(w[0])}" alt="" loading="lazy"><span class="tag">${esc(w[1])}</span><span class="stamp">${esc(w[3])}</span></div><p>${esc(w[2])}</p></figure>`).join('');
+}
+wanted();
+const openW=i=>{const w=WANTED[i];dlgI=-1;dlg.classList.add('lb');dlg.innerHTML=`<button class="x" id="dx" aria-label="Close">×</button><img src="${esc(w[0])}" alt="${esc(w[1])}"><p><span style="color:var(--gold)">${esc(w[1])}:</span> ${esc(w[2])}</p>`;if(!dlg.open)dlg.showModal()};
+$('reel').addEventListener('click',e=>{const f=e.target.closest('[data-w]');if(f)openW(+f.dataset.w)});
+$('reel').addEventListener('keydown',e=>{const f=e.target.closest('[data-w]');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openW(+f.dataset.w)}});
+const wstep=d=>{const r=$('reel'),c=r.querySelector('.pol');r.scrollBy({left:d*(c?c.offsetWidth+26:260),behavior:'smooth'})};
+$('wprev').addEventListener('click',()=>wstep(-1));$('wnext').addEventListener('click',()=>wstep(1));
 function story(){
  $('track').innerHTML=STORY.map((s,i)=>{const b=backUrl(s[4]);return `<article class="card"${b?` style="--img:url('${esc(b.replace('w1280','w780'))}')"`:''}><div class="k">${i+1} of ${STORY.length} · ${esc(s[0])}</div><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p><div class="w">Watch it in: ${esc(s[3])}</div><p style="margin-top:10px"><a href="${trailer(s[4])}" target="_blank" rel="noopener">▶ Trailer on YouTube</a></p></article>`}).join('');
 }
@@ -403,8 +444,8 @@ function plan(){
  $('note').innerHTML=note;
  const start=new Date();
  const dayLabel=k=>{const x=new Date(start.getFullYear(),start.getMonth(),start.getDate()+k);return x.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})};
- $('sched').innerHTML=sched.map((items,k)=>`<li class="day"><div class="d">${String(k+1).padStart(2,'0')}<small>${dayLabel(k)}</small></div><div>${items.map(x=>`<div class="item"><b>${esc(x.o.t[0])}</b><span class="pill p-${x.o.t[4]==='E'?'E':'R'}">${x.o.t[4]==='E'?'Essential':x.o.t[4]==='R'?'Recommended':'Optional'}</span><em>${x.part?(x.first?'start · ':'continue · '):''}${fmt(x.take)}</em></div>`).join('')}</div></li>`).join('')+(pick.length?`<li class="day"><div class="d" style="color:var(--gold)">18<small>Dec</small></div><div class="finale">Avengers: Doomsday. You're ready, go book the tickets.</div></li>`:'');
- lastPlan='My Doomsday catch-up plan:\n'+sched.map((items,k)=>`Day ${k+1} (${dayLabel(k)}): `+[...new Set(items.map(x=>x.o.t[0]))].join(', ')).join('\n')+'\n18 Dec: Avengers: Doomsday';
+ $('sched').innerHTML=sched.map((items,k)=>`<li class="day"><div class="d">${String(k+1).padStart(2,'0')}<small>${dayLabel(k)}</small></div><div>${items.map(x=>`<div class="item"><b>${esc(x.o.t[0])}</b><span class="pill p-${x.o.t[4]==='E'?'E':'R'}">${x.o.t[4]==='E'?'Essential':x.o.t[4]==='R'?'Recommended':'Optional'}</span><em>${x.part?(x.first?'start · ':'continue · '):''}${fmt(x.take)}</em></div>`).join('')}</div></li>`).join('')+(pick.length?`<li class="day"><div class="d" style="color:var(--gold)">18<small>Dec</small></div><div class="finale">Avengers: Doomsday. Maria and Alex, you're ready. Go book the tickets.</div></li>`:'');
+ lastPlan='Doomsday prep (Maria and Alex edition):\n'+sched.map((items,k)=>`Day ${k+1} (${dayLabel(k)}): `+[...new Set(items.map(x=>x.o.t[0]))].join(', ')).join('\n')+'\n18 Dec: Avengers: Doomsday';
 }
 ['days','hrs','depth','shows'].forEach(id=>$(id).addEventListener('input',plan));
 const toast=msg=>{const t=$('toast');t.textContent=msg;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)};
