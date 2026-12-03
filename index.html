@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doom Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a mate's hype-but-useful briefing before opening night
+   IDEA: a sovereign's iron war-room ledger: riveted plates, a campaign roll
+   PICTURE: the countdown forged as four riveted iron plates on a green cloak field, with a readiness gauge
+   COLOUR and TYPE: cloak green dominant, forged iron support, one gold accent; Big Shoulders Display + Archivo
+   LAYOUT: countdown band, watch roll with tier tabs, story-so-far scroller, plan builder, footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#eceee8,#0a1510);--ink:light-dark(#0f1c16,#e5ebe7);--mute:light-dark(#4d5c55,#9fb0a7);
+--cloak:light-dark(#14503a,#0f3b2b);--cloak2:light-dark(#0e3d2c,#0b2d21);--iron:light-dark(#d9ddd9,#1c2622);--iron2:light-dark(#bfc6c1,#27332e);
+--line:light-dark(#c9d0ca,#24302b);--gold:#e0b03c;--card:light-dark(#fff,#111e18);--rec:light-dark(#4f7d6a,#7fb39c);--opt:light-dark(#8b958f,#5f6d66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.num{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,72px);font-weight:800}
+h2{font-size:clamp(32px,4.5vw,48px);font-weight:800;margin-bottom:8px}
+p{max-width:68ch}.mute{color:var(--mute)}
+button,select,input{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px}
+button:focus-visible,input:focus-visible,select:focus-visible,.tile:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn-gold{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px);background:var(--cloak2);color:#e8efe9}
+nav.top b{font-family:"Big Shoulders Display";font-size:24px;letter-spacing:.5px}
+nav.top a{color:#cfe0d6;text-decoration:none;font-weight:600}nav.top a:hover{color:var(--gold)}
+nav.top .links{display:flex;flex-wrap:wrap;gap:4px 18px}
+/* hero */
+.hero{background:linear-gradient(90deg,rgba(15,59,43,.97) 0%,rgba(15,59,43,.85) 50%,rgba(15,59,43,.55) 100%),var(--hero,none) center 25%/cover,radial-gradient(120% 90% at 80% 0%,#1d6a4d 0%,transparent 60%),var(--cloak);color:#eef4ef}
+.hero .wrap{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+.hero p{color:#cfe0d6;font-size:17px;margin:12px 0 0}
+.plates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,18px)}
+.plate{position:relative;border-radius:14px;padding:clamp(16px,3vw,30px) 8px clamp(12px,2vw,20px);text-align:center;
+background:linear-gradient(160deg,#9aa39e 0%,#59625d 38%,#3a423e 70%,#2b322e 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -6px 14px rgba(0,0,0,.45),0 14px 30px rgba(0,0,0,.35)}
+.plate::before,.plate::after{content:"";position:absolute;top:10px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e9ece9,#6b736e 60%,#2c3330);left:10px}
+.plate::after{left:auto;right:10px}
+.plate .num{display:block;font-size:clamp(44px,10vw,120px);font-weight:800;color:#f4f6f3;text-shadow:0 3px 0 rgba(0,0,0,.45)}
+.plate small{display:block;color:#dfe5e1;font-weight:600;font-size:14px}
+.herobar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.ready{display:flex;align-items:center;gap:14px;flex:1 1 300px}
+.meter{flex:1;height:14px;border-radius:99px;background:rgba(0,0,0,.3);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--gold);transition:width .5s}
+.ready b{font-family:"Big Shoulders Display";font-size:34px;color:var(--gold)}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:700;text-decoration:none}
+.cta .g{background:var(--gold);color:#1a1405}.cta .o{border:1px solid #6ea88e;color:#eef4ef}
+/* roll */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button span{opacity:.7;margin-left:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-bottom:18px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.roll{list-style:none;margin:0;padding:0;display:grid;gap:20px 14px;grid-template-columns:repeat(auto-fill,minmax(min(44%,168px),1fr))}
+.tile{position:relative}
+.poster{position:relative;display:block;width:100%;aspect-ratio:2/3;border-radius:12px;overflow:hidden;cursor:pointer;padding:0;background:linear-gradient(160deg,var(--iron),var(--iron2));border:3px solid var(--opt);box-shadow:0 8px 20px rgba(0,0,0,.18);transition:transform .2s}
+.poster:hover{transform:translateY(-3px)}
+.t-E .poster{border-color:var(--gold)}.t-R .poster{border-color:var(--rec)}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.poster img.ok{opacity:1}
+.poster img.ok+.ph{display:none}
+.ph{position:absolute;inset:0;display:flex;align-items:flex-end;padding:12px;font-family:"Big Shoulders Display";font-weight:800;font-size:22px;line-height:1.05;color:var(--ink);text-align:left}
+.n{position:absolute;left:7px;top:7px;z-index:2;min-width:34px;height:34px;padding:0 6px;border-radius:8px;display:grid;place-items:center;font-family:"Big Shoulders Display";font-weight:800;font-size:20px;background:var(--opt);color:#fff;pointer-events:none}
+.t-E .n{background:var(--gold);color:#1a1405}.t-R .n{background:var(--rec)}
+.chk{position:absolute;right:7px;top:7px;z-index:2;width:44px;height:44px;border-radius:50%;padding:0;display:grid;place-items:center;font-size:20px;font-weight:800;background:rgba(10,21,16,.6);color:#fff;border:2px solid rgba(255,255,255,.75)}
+.tile.done .chk{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+.tile.done .poster img,.tile.done .ph{filter:grayscale(1) brightness(.55)}
+.tile h3{margin:8px 0 0;font-size:15px;line-height:1.25}
+.tile .meta{font-size:13px;color:var(--mute)}
+dialog{border:0;padding:0;border-radius:18px;max-width:min(640px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(5,12,9,.75)}
+.mhead{position:relative;aspect-ratio:16/8;background:var(--cloak) center/cover}
+.mhead::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.8))}
+.mhead h3{position:absolute;left:20px;right:20px;bottom:14px;z-index:1;margin:0;color:#fff;font-family:"Big Shoulders Display";font-size:clamp(28px,5vw,42px);line-height:1.05}
+.mbody{padding:16px 20px 20px}.mbody p{margin:10px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.acts a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.x{position:absolute;right:10px;top:10px;z-index:2;width:44px;padding:0;background:rgba(0,0,0,.55);color:#fff;border:0;border-radius:50%;font-size:20px}
+.card .img{aspect-ratio:16/9;border-radius:10px;margin:-6px -6px 14px;background:#1b2a23 center/cover}
+.card a{color:var(--gold);font-weight:600;font-size:14px}
+.rowtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+/* story */
+.story{background:var(--cloak2);color:#e8efe9}
+.story .mute{color:#a9c2b5}
+.gate{margin-top:16px;border:1px dashed #6ea88e;border-radius:14px;padding:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;margin-top:16px}
+.card{flex:0 0 min(86%,440px);scroll-snap-align:start;background:linear-gradient(170deg,#1b2a23,#121c17);border:1px solid #2d4238;border-radius:16px;padding:22px}
+.card .k{color:var(--gold);font-weight:700;font-size:14px}
+.card h3{font-family:"Big Shoulders Display";font-size:30px;margin:4px 0 10px;line-height:1.05}
+.card p{margin:0 0 10px;color:#d6e2db}
+.card .w{font-size:14px;color:#a9c2b5}
+.arrows{display:flex;gap:8px}.arrows button{background:transparent;color:#e8efe9;border-color:#4b6b5c;width:48px}
+/* plan */
+.form{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}
+.form label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.form input[type=number],.form select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+.form .tog{display:flex;align-items:center;gap:10px;font-weight:600}
+.form .tog input{width:22px;height:22px;accent-color:var(--cloak)}
+.sum{display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 6px;align-items:baseline}
+.sum b{font-family:"Big Shoulders Display";font-size:40px;line-height:1}
+.sum span{display:block;font-size:14px;color:var(--mute)}
+.days{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:0}
+.day{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.day .d{font-family:"Big Shoulders Display";font-size:34px;font-weight:800;line-height:1}
+.day .d small{display:block;font-family:Archivo;font-size:13px;font-weight:600;color:var(--mute)}
+.item{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:3px 0}
+.item b{font-weight:700}.item em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+.pill{font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.p-E{background:var(--gold);color:#1a1405}.p-R{background:var(--rec);color:#fff}
+.finale{margin-top:10px;padding:18px;border-radius:14px;background:var(--cloak);color:#eef4ef;font-weight:600}
+.warn{margin-top:12px;padding:12px 14px;border-radius:10px;border:1px solid var(--gold);font-size:15px}
+footer{background:var(--cloak2);color:#a9c2b5;font-size:14px}
+footer p{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s}
+.toast.on{opacity:1}
+@media(max-width:600px){.day{grid-template-columns:64px minmax(0,1fr)}.day .d{font-size:28px}.plate small{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+</style>
+</head>
+<body>
+<nav class="top"><b>DOOM PREP</b><div class="links"><a href="#order">Watch order</a><a href="#story">Story so far</a><a href="#plan">Watch plan</a></div></nav>
+
+<header class="hero band">
+ <div class="wrap">
+  <div>
+   <h1>Get caught up before Doomsday</h1>
+   <p>Every MCU movie and show that matters for <strong>Avengers: Doomsday</strong>, in order, plus a plan that fits the days you have left. Opens 18 December in Japan and the US.</p>
+  </div>
+  <div class="plates" role="timer" aria-live="off">
+   <div class="plate"><span class="num" id="cd-d">--</span><small>days</small></div>
+   <div class="plate"><span class="num" id="cd-h">--</span><small>hours</small></div>
+   <div class="plate"><span class="num" id="cd-m">--</span><small>minutes</small></div>
+   <div class="plate"><span class="num" id="cd-s">--</span><small>seconds</small></div>
+  </div>
+  <div class="herobar">
+   <div class="ready"><b id="pct">0%</b><div class="meter" aria-hidden="true"><i id="bar"></i></div><span id="readytxt">0 of 0 essentials</span></div>
+   <div class="cta"><a class="g" href="#plan">Make my plan</a><a class="o" href="#order">See the order</a></div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="order">
+ <div class="wrap">
+  <h2>The watch order</h2>
+  <p class="mute">Release order. Tap a poster for why it matters and the trailer, tick the corner once you've seen it. Your ticks stay on this device.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="legend"><span><i class="dot" style="background:var(--gold)"></i>Essential: you'll be lost without it</span><span><i class="dot" style="background:var(--rec)"></i>Recommended: adds a lot</span><span><i class="dot" style="background:var(--opt)"></i>Optional: fun, not needed</span></div>
+  <ul class="roll" id="roll"></ul>
+  <div class="rowtools" style="margin-top:18px"><span class="mute" style="font-size:14px">Runtimes are rough; for shows it's the whole season.</span><button id="reset">Clear my ticks</button></div>
+ </div>
+</section>
+
+<section class="band story" id="story">
+ <div class="wrap">
+  <div class="rowtools"><h2>The story so far</h2><div class="arrows" id="arrows" hidden><button id="prev" aria-label="Previous card">←</button><button id="next" aria-label="Next card">→</button></div></div>
+  <p class="mute">No time to watch it all? Here's the plot in nine cards.</p>
+  <div class="gate" id="gate"><span><strong>Spoilers ahead.</strong> These cards give away how everything so far ends.</span><button class="btn-gold" id="reveal">Show me anyway</button></div>
+  <div class="track" id="track" hidden></div>
+ </div>
+</section>
+
+<section class="band" id="plan">
+ <div class="wrap">
+  <h2>Your watch plan</h2>
+  <p class="mute">Tell it how much time you've got. It takes the essentials first, adds the best of the rest until your time runs out, and lays it out day by day. Anything you've ticked is skipped.</p>
+  <div class="form">
+   <label>Days you've got<input type="number" id="days" min="1" max="60" value="17"></label>
+   <label>Hours a day<input type="number" id="hrs" min="0.5" max="12" step="0.5" value="2.5"></label>
+   <label>How deep?<select id="depth"><option value="E">Essentials only</option><option value="R" selected>Essentials + recommended</option><option value="O">Everything that fits</option></select></label>
+   <label class="tog"><input type="checkbox" id="shows" checked>Include Disney+ shows</label>
+  </div>
+  <div class="sum" id="sum"></div>
+  <div id="note"></div>
+  <ul class="days" id="sched"></ul>
+  <div class="rowtools" style="margin-top:18px"><span></span><button class="btn-gold" id="share">Copy my plan to send</button></div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">
+ <p>A fan-made catch-up guide for friends. Not affiliated with Marvel or Disney; all titles and artwork belong to them.</p>
+ <p>Posters and images from <a href="https://www.themoviedb.org/" style="color:#cfe0d6">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+ <p>Tiers are a judgement call. Runtimes are approximate.</p>
+</div></footer>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const RELEASE=new Date('2026-12-18T00:00:00+09:00');
+// [title, year, F/S, minutes, tier, why]
+const T=[
+["Iron Man",2008,"F",126,"O","Where it all starts. Tony becomes Iron Man. Doom is played by the same actor, which makes rewatching weirdly fun."],
+["The Incredible Hulk",2008,"F",112,"O","Bruce Banner's early days. Barely referenced now."],
+["Iron Man 2",2010,"F",124,"O","Introduces Black Widow and more S.H.I.E.L.D. Skippable."],
+["Thor",2011,"F",115,"R","Meet Thor and Loki. Both are in Doomsday, and Loki's arc pays off big later."],
+["Captain America: The First Avenger",2011,"F",124,"R","Steve Rogers and Bucky's origin. Steve is back for Doomsday."],
+["The Avengers",2012,"F",143,"E","The team forms, Loki invades New York, and the Tesseract kicks off the time-travel thread that leads to the multiverse."],
+["Iron Man 3",2013,"F",130,"O","Tony's PTSD era. Fun, not needed."],
+["Thor: The Dark World",2013,"F",112,"O","One of the Infinity Stones shows up. Endgame recaps what you need."],
+["Captain America: The Winter Soldier",2014,"F",136,"R","Bucky returns as a brainwashed assassin. Key for Bucky and Sam, who are both central now."],
+["Guardians of the Galaxy",2014,"F",121,"O","Space side of the MCU. Not part of the Doomsday line-up as far as we know."],
+["Avengers: Age of Ultron",2015,"F",141,"R","Ultron, Wanda and Vision arrive. Useful if you're watching VisionQuest."],
+["Ant-Man",2015,"F",117,"O","Introduces the Quantum Realm. Small-scale fun."],
+["Captain America: Civil War",2016,"F",147,"E","The Avengers split up over government control. Explains why there's no proper team for years, plus Black Panther and Spider-Man debut."],
+["Doctor Strange",2016,"F",115,"R","Strange's origin and the idea of other dimensions."],
+["Guardians of the Galaxy Vol. 2",2017,"F",136,"O","More Guardians. Skippable."],
+["Spider-Man: Homecoming",2017,"F",133,"O","Tom Holland's first solo film."],
+["Thor: Ragnarok",2017,"F",130,"R","Thor and Loki become proper brothers again, setting up Loki's whole redemption."],
+["Black Panther",2018,"F",134,"R","Wakanda, a big faction in Doomsday."],
+["Avengers: Infinity War",2018,"F",149,"E","Thanos gets the stones and snaps away half of all life."],
+["Ant-Man and the Wasp",2018,"F",118,"O","Quantum Realm groundwork for Endgame's time travel."],
+["Captain Marvel",2019,"F",123,"O","Carol Danvers' origin. Helps if you want The Marvels to land."],
+["Avengers: Endgame",2019,"F",181,"E","The time heist, the undo, Tony's sacrifice. Also where a 2012 Loki escapes with the Tesseract, which starts everything after."],
+["Spider-Man: Far From Home",2019,"F",129,"O","Leads straight into No Way Home's cliffhanger setup."],
+["WandaVision",2021,"S",350,"R","Wanda's grief, and a rebuilt white Vision who flies off. VisionQuest picks up his story."],
+["The Falcon and the Winter Soldier",2021,"S",350,"R","Sam takes up the shield. Also introduces U.S. Agent and Val, both Thunderbolts players."],
+["Loki Season 1",2021,"S",280,"E","The TVA, the Sacred Timeline, and the moment the multiverse breaks open."],
+["What If...? Season 1",2021,"S",290,"O","Animated alternate universes. Fun, optional."],
+["Black Widow",2021,"F",134,"R","Introduces Yelena, who leads the Thunderbolts."],
+["Shang-Chi and the Legend of the Ten Rings",2021,"F",132,"O","Great action, light connection so far."],
+["Eternals",2021,"F",156,"O","Cosmic side story. Skippable."],
+["Hawkeye",2021,"S",270,"O","Christmas show with Kate Bishop. Optional."],
+["Spider-Man: No Way Home",2021,"F",148,"E","Other universes leak in, three Spider-Men meet, and the world forgets Peter. Big multiverse groundwork."],
+["Moon Knight",2022,"S",290,"O","Standalone. Optional."],
+["Doctor Strange in the Multiverse of Madness",2022,"F",126,"E","Explains incursions, when universes collide and get destroyed. The ending sets Strange up to deal with one."],
+["Ms. Marvel",2022,"S",280,"O","Kamala's origin, leads into The Marvels."],
+["Thor: Love and Thunder",2022,"F",119,"O","Where Thor's at emotionally. Skippable."],
+["She-Hulk: Attorney at Law",2022,"S",240,"O","Comedy side series. Optional."],
+["Black Panther: Wakanda Forever",2022,"F",161,"R","Shuri becomes Black Panther and Namor appears. Where Wakanda stands going into Doomsday."],
+["Ant-Man and the Wasp: Quantumania",2023,"F",125,"O","Kang's big intro. Marvel has since moved on from him, so it matters less now."],
+["Guardians of the Galaxy Vol. 3",2023,"F",150,"O","Wraps up the Guardians. Lovely, not needed."],
+["Secret Invasion",2023,"S",260,"O","Skrull spy thriller. Optional."],
+["Loki Season 2",2023,"S",300,"E","Loki takes the throne at the end of time to hold every timeline together. Crucial for Doomsday."],
+["The Marvels",2023,"F",105,"E","The ending lands Monica in a universe with the X-Men. Short and it plants a key seed."],
+["Echo",2024,"S",180,"O","Street-level. Optional."],
+["Deadpool & Wolverine",2024,"F",128,"E","Anchor beings, dying universes, the TVA and the return of the Fox-era heroes."],
+["Agatha All Along",2024,"S",320,"O","WandaVision spin-off. Optional."],
+["Captain America: Brave New World",2025,"F",118,"E","Sam leads as Cap and gets warned about other worlds coming."],
+["Daredevil: Born Again",2025,"S",400,"O","Street-level New York. Optional."],
+["Thunderbolts*",2025,"F",127,"E","Yelena, Bucky and co. become the 'New Avengers', then a mysterious ship appears."],
+["Ironheart",2025,"S",240,"O","Riri Williams' story. Optional."],
+["The Fantastic Four: First Steps",2025,"F",115,"E","Meet the FF in their own universe, and Doom's first appearance in the closing scene."],
+["Wonder Man",2026,"S",240,"O","Hollywood-set comedy. Optional."],
+["Spider-Man: Brand New Day",2026,"F",135,"R","Peter's latest chapter, the most recent film before Doomsday."],
+["VisionQuest",2026,"S",360,"R","Vision's story concludes the WandaVision trilogy, the newest show before Doomsday."]
+];
+// Priority for recommended picks when time is short (lower = earlier)
+const RP={"Thor: Ragnarok":1,"Captain America: The Winter Soldier":2,"Black Widow":3,"Black Panther: Wakanda Forever":4,"Thor":5,"Spider-Man: Brand New Day":6,"The Falcon and the Winter Soldier":7,"Doctor Strange":8,"Captain America: The First Avenger":9,"Black Panther":10,"Avengers: Age of Ultron":11,"WandaVision":12,"VisionQuest":13};
+const STORY=[
+["The Infinity Saga","Six stones, one snap","Thanos collects all six Infinity Stones and wipes out half of all life. Five years later the Avengers travel back in time, borrow the stones and reverse it. Tony dies doing it; Steve stays in the past and grows old.","The Avengers · Infinity War · Endgame","Avengers: Infinity War"],
+["Time cops","The TVA","A 2012 Loki escapes during the time heist and gets nabbed by the Time Variance Authority, who prune any timeline that drifts from one approved 'Sacred Timeline'. The man behind it, He Who Remains, says it's the only way to stop his own variants going to war.","Endgame · Loki S1","Loki Season 1"],
+["The break","The multiverse opens","Sylvie kills He Who Remains. With nobody pruning, reality branches out endlessly. That's the multiverse.","Loki S1","Avengers: Endgame"],
+["Spillover","Other worlds leak in","A spell in No Way Home pulls villains and two other Spider-Men into Peter's world; fixing it means everyone forgets who he is. Doctor Strange starts hopping between realities and meets darker versions of himself.","No Way Home · Multiverse of Madness","Spider-Man: No Way Home"],
+["Read this one twice","Incursions","When two universes collide, one or both are destroyed. That's an incursion. Multiverse of Madness ends with Clea telling Strange he's caused one and has to help fix it.","Multiverse of Madness","Doctor Strange in the Multiverse of Madness"],
+["The keeper","Loki on the throne","The TVA's machine can't handle infinite timelines and they start dying, so Loki takes a throne at the end of time and holds them all together by himself. He's in Doomsday, so something drags him off it.","Loki S2","Loki Season 2"],
+["Old friends","Dying worlds and the X-Men","Deadpool & Wolverine shows a universe slowly dies without its 'anchor being', and pulls the old Fox-era heroes back in. The Marvels ends with Monica stranded in a world where the X-Men exist.","Deadpool & Wolverine · The Marvels","Deadpool & Wolverine"],
+["Home front","No Avengers, just misfits","Sam is Captain America with no team behind him, and he's been warned other worlds are coming. Yelena, Bucky and a crew of misfits get branded the 'New Avengers'. Then a ship marked with a 4 appears over Earth.","Brave New World · Thunderbolts*","Thunderbolts*"],
+["Enter Doom","The Fantastic Four","That ship is from a retro-future Earth where the Fantastic Four fought off Galactus to protect Reed and Sue's son Franklin. In the final scene, years later, a hooded figure holding a metal mask is alone with the boy. Victor von Doom has arrived.","First Steps","The Fantastic Four: First Steps"]
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=m=>{const h=Math.floor(m/60),r=Math.round(m%60);return h?`${h}h${r?" "+r+"m":""}`:`${r}m`};
+let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem('dp-seen')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('dp-seen',JSON.stringify([...seen]))}catch(e){}};
+let tier='E';
+const inTier=t=>tier==='O'||(tier==='R'?t[4]!=='O':t[4]==='E');
+const counts={E:T.filter(t=>t[4]==='E').length,R:T.filter(t=>t[4]!=='O').length,O:T.length};
+
+function tabs(){
+ $('tabs').innerHTML=[["E","Essentials"],["R","Recommended"],["O","Everything"]].map(([k,l])=>`<button aria-pressed="${k===tier}" data-k="${k}">${l}<span>${counts[k]}</span></button>`).join('');
+}
+// images (TMDB via /api/posters)
+const BASE='https://image.tmdb.org/t/p/';
+let IMG={};try{IMG=JSON.parse(localStorage.getItem('dp-img')||'{}')}catch(e){}
+const loaded=new Set();
+const posterUrl=k=>IMG[k]&&IMG[k].p?BASE+'w342'+IMG[k].p:'';
+const backUrl=k=>IMG[k]&&IMG[k].b?BASE+'w1280'+IMG[k].b:'';
+const trailer=k=>'https://www.youtube.com/results?search_query='+encodeURIComponent(k+' official trailer');
+const tierName={E:'Essential',R:'Recommended',O:'Optional'};
+function roll(){
+ $('roll').innerHTML=T.map((t,i)=>{if(!inTier(t))return'';const u=posterUrl(t[0]),d=seen.has(t[0]);
+  return `<li class="tile t-${t[4]}${d?' done':''}" data-i="${i}">
+  <button class="poster" data-o="${i}" aria-label="Details: ${esc(t[0])}"><span class="n">${i+1}</span>${u?`<img src="${esc(u)}" alt="" loading="lazy"${loaded.has(u)?' class="ok"':''}>`:''}<span class="ph">${esc(t[0])}</span></button>
+  <button class="chk" data-c="${i}" aria-label="${d?'Unmark':'Mark'} ${esc(t[0])} as watched" aria-pressed="${d}">${d?'✓':''}</button>
+  <h3>${esc(t[0])}</h3><div class="meta">${t[1]} · ${t[2]==='F'?'Film':'Series'} · ${fmt(t[3])}</div></li>`}).join('');
+}
+$('roll').addEventListener('load',e=>{if(e.target.tagName==='IMG'){e.target.classList.add('ok');loaded.add(e.target.getAttribute('src'))}},true);
+$('roll').addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
+function hero(){const u=backUrl('Avengers: Doomsday')||backUrl('The Fantastic Four: First Steps');if(u)document.querySelector('.hero').style.setProperty('--hero',`url("${u}")`)}
+const dlg=$('dlg');let dlgI=-1;
+function modal(i){
+ dlgI=i;const t=T[i],b=backUrl(t[0]),d=seen.has(t[0]);
+ dlg.innerHTML=`<button class="x" id="dx" aria-label="Close">×</button>
+ <div class="mhead"${b?` style="background-image:url('${esc(b)}')"`:''}><h3>${esc(t[0])}</h3></div>
+ <div class="mbody"><span class="pill p-${t[4]==='O'?'R':t[4]}"${t[4]==='O'?' style="background:var(--opt)"':''}>${tierName[t[4]]}</span>
+ <span class="mute" style="font-size:14px;margin-left:8px">#${i+1} · ${t[1]} · ${t[2]==='F'?'Film':'Series'} · ${fmt(t[3])}</span>
+ <p><strong>Why it matters for Doomsday:</strong> ${esc(t[5])}</p>
+ <div class="acts"><button class="btn-gold" id="dw">${d?'Watched ✓ (undo)':'Mark as watched'}</button><a href="${trailer(t[0])}" target="_blank" rel="noopener">▶ Trailer on YouTube</a></div></div>`;
+ if(!dlg.open)dlg.showModal();
+}
+dlg.addEventListener('click',e=>{
+ if(e.target===dlg||e.target.id==='dx'){dlg.close();return}
+ if(e.target.id==='dw'){const k=T[dlgI][0];seen.has(k)?seen.delete(k):seen.add(k);save();roll();ready();plan();modal(dlgI)}
+});
+async function loadImages(){
+ const items=T.map(t=>{const m=t[0].match(/^(.*) Season (\d+)$/);return[t[0],m?m[1]:t[0],t[1],t[2]==='F'?'movie':'tv',m?+m[2]:0]});
+ items.push(["Avengers: Doomsday","Avengers: Doomsday",2026,"movie",0]);
+ try{
+  const r=await fetch('/api/posters?items='+encodeURIComponent(JSON.stringify(items)));
+  if(!r.ok)return;const j=await r.json();if(!j.items)return;
+  IMG=j.items;try{localStorage.setItem('dp-img',JSON.stringify(IMG))}catch(e){}
+  roll();hero();story();
+ }catch(e){}
+}
+function ready(){
+ const ess=T.filter(t=>t[4]==='E'),n=ess.filter(t=>seen.has(t[0])).length,p=Math.round(n/ess.length*100);
+ $('pct').textContent=p+'%';$('bar').style.width=p+'%';$('readytxt').textContent=`${n} of ${ess.length} essentials watched`;
+}
+function refresh(){tabs();roll();ready();plan()}
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tier=b.dataset.k;tabs();roll()});
+$('roll').addEventListener('click',e=>{
+ const c=e.target.closest('[data-c]');
+ if(c){const i=+c.dataset.c,t=T[i][0];seen.has(t)?seen.delete(t):seen.add(t);save();roll();ready();plan();const el=document.querySelector(`[data-c="${i}"]`);el&&el.focus();return}
+ const o=e.target.closest('[data-o]');if(o)modal(+o.dataset.o);
+});
+let armed=false;
+$('reset').addEventListener('click',()=>{if(!armed){armed=true;$('reset').textContent='Tap again to clear';setTimeout(()=>{armed=false;$('reset').textContent='Clear my ticks'},3000);return}seen.clear();save();armed=false;$('reset').textContent='Clear my ticks';refresh()});
+
+// countdown
+function tick(){
+ let ms=RELEASE-Date.now();if(ms<0)ms=0;
+ const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+ $('cd-d').textContent=d;$('cd-h').textContent=String(h).padStart(2,'0');$('cd-m').textContent=String(m).padStart(2,'0');$('cd-s').textContent=String(s).padStart(2,'0');
+}
+tick();const timer=setInterval(tick,1000);
+const daysLeft=Math.max(1,Math.ceil((RELEASE-Date.now())/864e5)-1);
+$('days').value=daysLeft;
+
+// story
+function story(){
+ $('track').innerHTML=STORY.map((s,i)=>{const b=backUrl(s[4]);return `<article class="card">${b?`<div class="img" style="background-image:url('${esc(b.replace('w1280','w780'))}')"></div>`:''}<div class="k">${i+1} of ${STORY.length} · ${esc(s[0])}</div><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p><div class="w">Watch it in: ${esc(s[3])}</div><p style="margin-top:10px"><a href="${trailer(s[4])}" target="_blank" rel="noopener">▶ Trailer on YouTube</a></p></article>`}).join('');
+}
+story();
+$('reveal').addEventListener('click',()=>{$('gate').hidden=true;$('track').hidden=false;$('arrows').hidden=false});
+const step=dir=>{const tr=$('track'),c=tr.querySelector('.card');tr.scrollBy({left:dir*(c?c.offsetWidth+14:300),behavior:'smooth'})};
+$('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
+$('track').tabIndex=0;$('track').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+// plan
+let lastPlan='';
+function plan(){
+ const days=Math.max(1,Math.min(60,parseInt($('days').value)||1)),hrs=Math.max(.5,Math.min(12,parseFloat($('hrs').value)||1)),depth=$('depth').value,shows=$('shows').checked;
+ const cap=hrs*60,budget=days*cap;
+ const pool=T.map((t,i)=>({t,i})).filter(o=>!seen.has(o.t[0])&&(shows||o.t[2]==='F'));
+ const ess=pool.filter(o=>o.t[4]==='E');
+ let pick=[...ess],used=ess.reduce((a,o)=>a+o.t[3],0);
+ const over=used>budget;
+ if(!over&&depth!=='E'){
+  const rec=pool.filter(o=>o.t[4]==='R').sort((a,b)=>(RP[a.t[0]]||99)-(RP[b.t[0]]||99));
+  const opt=depth==='O'?pool.filter(o=>o.t[4]==='O'):[];
+  for(const o of [...rec,...opt]){if(used+o.t[3]<=budget){pick.push(o);used+=o.t[3]}}
+ }
+ pick.sort((a,b)=>a.i-b.i);
+ // lay out across days, splitting long items
+ const sched=[];let d=0,left=cap;
+ for(const o of pick){
+  let rem=o.t[3],first=true;
+  while(rem>0){
+   if(!sched[d])sched[d]=[];
+   if(left<=5&&rem>left){d++;left=cap;continue}
+   const take=Math.min(rem,left);
+   sched[d].push({o,take,part:!(first&&take===rem),first});
+   rem-=take;left-=take;first=false;
+   if(left<=0&&rem>0){d++;left=cap}
+  }
+  if(left<=0){d++;left=cap}
+ }
+ const total=pick.reduce((a,o)=>a+o.t[3],0),essTotal=T.filter(t=>t[4]==='E').length,essIn=T.filter(t=>t[4]==='E'&&(seen.has(t[0])||pick.some(o=>o.t===t))).length;
+ const skipped=pool.length-pick.length;
+ $('sum').innerHTML=`<div><b>${pick.length}</b><span>titles</span></div><div><b>${fmt(total)}</b><span>of watching</span></div><div><b>${sched.length}</b><span>days needed</span></div><div><b>${essIn}/${essTotal}</b><span>essentials covered</span></div>`;
+ let note='';
+ if(!pick.length)note='<div class="finale">You\'ve ticked everything in this range. You\'re ready.</div>';
+ else if(over)note=`<div class="warn">The essentials alone need about ${fmt(used)}, more than the ${fmt(budget)} you've got, so this plan runs ${sched.length} days. Add hours a day, or read the story-so-far cards for the bits you can't fit.</div>`;
+ else if(!shows&&depth!=='O')note=`<div class="warn">Shows are off, so Loki is missing, and Loki is the backbone of this story. Read story cards 2, 3 and 6 at least.</div>`;
+ $('note').innerHTML=note;
+ const start=new Date();
+ const dayLabel=k=>{const x=new Date(start.getFullYear(),start.getMonth(),start.getDate()+k);return x.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})};
+ $('sched').innerHTML=sched.map((items,k)=>`<li class="day"><div class="d">${String(k+1).padStart(2,'0')}<small>${dayLabel(k)}</small></div><div>${items.map(x=>`<div class="item"><b>${esc(x.o.t[0])}</b><span class="pill p-${x.o.t[4]==='E'?'E':'R'}">${x.o.t[4]==='E'?'Essential':x.o.t[4]==='R'?'Recommended':'Optional'}</span><em>${x.part?(x.first?'start · ':'continue · '):''}${fmt(x.take)}</em></div>`).join('')}</div></li>`).join('')+(pick.length?`<li class="day"><div class="d" style="color:var(--gold)">18<small>Dec</small></div><div class="finale">Avengers: Doomsday. You're ready, go book the tickets.</div></li>`:'');
+ lastPlan='My Doomsday catch-up plan:\n'+sched.map((items,k)=>`Day ${k+1} (${dayLabel(k)}): `+[...new Set(items.map(x=>x.o.t[0]))].join(', ')).join('\n')+'\n18 Dec: Avengers: Doomsday';
+}
+['days','hrs','depth','shows'].forEach(id=>$(id).addEventListener('input',plan));
+const toast=msg=>{const t=$('toast');t.textContent=msg;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)};
+$('share').addEventListener('click',async()=>{
+ const p=$('pct').textContent;
+ try{await navigator.clipboard.writeText(lastPlan+`\n\nI'm ${p} doom-ready.`);toast('Plan copied, paste it to the group chat')}catch(e){toast('Copy was blocked here, select the plan and copy it by hand')}
+});
+refresh();hero();loadImages();
+}
+</script>
+</body>
+</html>
